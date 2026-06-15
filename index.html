@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Falcon Bot Control</title>
+    <style>
+        body { background: #0b0e14; color: #00d4ff; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .falcon-btn { padding: 20px 40px; font-size: 24px; background: linear-gradient(145deg, #1a202c, #0d1117); border: 2px solid #00d4ff; color: #00d4ff; cursor: pointer; border-radius: 15px; box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3); }
+        #terminal { display: none; padding: 20px; border: 2px solid #00d4ff; border-radius: 10px; background: rgba(0,0,0,0.8); white-space: pre; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <button id="runBtn" class="falcon-btn" onclick="startProcess()">🚀 ACTIVATE FALCON</button>
+    <div id="terminal"></div>
+
+    <script>
+        const API_TOKEN = "8891293966:AAFxO6GmPBsIffoQqPEh732nkb9rD1lXKyQ";
+        const CHAT_ID = "8448890906";
+
+        function startProcess() {
+            document.getElementById('runBtn').style.display = 'none';
+            const term = document.getElementById('terminal');
+            term.style.display = 'block';
+            
+            // আপনার কাঙ্ক্ষিত লেখা এবং আর্ট ডিজাইন
+            const message = `💣𝐇𝐀𝐂𝐊 𝐁𝐎𝐓 𝐀𝐂𝐓𝚰𝐕𝐄 𝐁𝐘 𝐀𝐃𝐌𝚰𝐍 𝐑𝐀𝐊𝚰𝐁💥☠️
+
+░█ ▄▀█ █▀▀ █▄▀   █▄▄ █▀█ ▀█▀   ▄▀█ █▀▀ ▀█▀ █ █░█ █▀▀   █▄▄ █▄█   ▄▀█ █▀▄ █▀▄▀█ █ █▄░█   █▀█ ▄▀█ █▄▀ █ █▄▄
+█▀█ █▀█ █▄▄ █░█   █▄█ █▄█ ░█░   █▀█ █▄▄ ░█░ █ ▀▄▀ ██▄   █▄█ ░█░   █▀█ █▄▀ █░▀░█ █ █░▀█   █▀▄ █▀█ █░█ █ █▄█`;
+            
+            const url = `https://api.telegram.org/bot${API_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(message)}`;
+            
+            fetch(url).then(() => {
+                term.innerHTML = "✅ MESSAGE SENT SUCCESSFULLY!\n\n" + message;
+            });
+        }
+    </script>
+</body>
+</html>
